@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block hero %}<header class="stage"><div id="scene"></div><div class="copy"><h1>Where the Journey Starts...</h1><p>Pick your coach, choose your berth, and go.</p><a class="btn go" href="#book">Start journey</a> <button type="button" id="sound" class="ghost">🔇 Sound off</button></div>
+<ol class="steps">{% for s in ['Trip','Coach','Berth','Passengers','Ticket'] %}<li class="{{'on' if loop.first}}">{{s}}</li>{% endfor %}</ol></header>
+<section id="book" class="hero"><div class="panel card"><div class="tabs">{% for t in ['Book Ticket','PNR Status','Charts / Vacancy'] %}<button type="button" data-tab="{{loop.index}}" class="{{'on' if loop.first}}">{{t}}</button>{% endfor %}</div>
+<div data-pane="1">{% include "search_form.html" %}</div>
+<div data-pane="2" hidden><form class="row" action="/my"><label>PNR number<input name="pnr" required></label><button>Check status</button></form></div>
+<div data-pane="3" hidden><form class="row" action="/vacancy"><label>Train number<input name="number" placeholder="12614" required></label><label>Date<input type="date" name="date" min="{{today}}" required></label><button>Get chart</button></form></div></div></section>{% endblock %}
+{% block scripts %}<script src="{{url_for('static',filename='vendor/three.min.js')}}"></script><script src="{{url_for('static',filename='scene.js')}}"></script>{% endblock %}

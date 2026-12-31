@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>Search trains</h2>{% include "search_form.html" %}</div>
+{% if results is not none %}{% for t in results %}<div class="card row"><div><b>{{t.train_number}} {{t.train_name}}</b><br>{{t.from_city}} → {{t.to_city}}<br><small>{{t.journey_date}} · Departs {{t.departure_time}} · Arrives {{t.arrival_time}} · {{t.duration}}</small></div>
+<div><b>{{t.travel_class}} {{names[t.travel_class]}}</b><br>₹{{'%.2f'|format(t.fare|float)}}<br>{{t.available}} seats free</div>{% if t.available %}<a class="btn" href="/book/{{t.train_id}}?schedule_id={{t.schedule_id}}&travel_class={{t.travel_class}}&count={{f.get('passengers',1)}}">Book Now</a>{% else %}<b>No seats available</b>{% endif %}</div>
+{% else %}<p class="card">No trains found</p>{% endfor %}{% endif %}{% endblock %}

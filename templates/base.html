@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RailEase</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
+<nav><a class="logo" href="/">🚆 RailEase</a><span><a href="/">Railway</a>{% for n in ['hotels','holidays','meals','loyalty'] %}<a href="/info/{{n}}">{{n|title}}</a>{% endfor %}
+{% if session.uid %}<a href="/my">My bookings</a>{% if session.role=='admin' %}<a href="/admin/trains">Admin</a>{% endif %}<a href="/logout">Logout ({{session.name}})</a>{% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}</span></nav>
+{% block hero %}{% endblock %}<main>{% set at={'trains':1,'book':3,'payment':4,'ticket':5}.get(request.endpoint) %}{% if at %}<ol class="steps light">{% for s in ['Trip','Coach','Berth','Passengers','Ticket'] %}<li class="{{'on' if loop.index<=at}}">{{s}}</li>{% endfor %}</ol>{% endif %}{% for m in get_flashed_messages() %}<p class="flash">{{m}}</p>{% endfor %}{% block body %}{% endblock %}</main><footer>RailEase is an academic demo. Not affiliated with Indian Railways or IRCTC. No real money is processed.</footer>
+<script src="{{url_for('static',filename='app.js')}}"></script>{% block scripts %}{% endblock %}</body></html>
+

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>Vacancy: train {{n}} on {{d}}</h2><table><tr><th>Coach</th><th>Class</th><th>Free</th><th>Total</th></tr>{% for r in rows %}<tr><td>{{r.code}}</td><td>{{r.travel_class}}</td><td>{{r.free}}</td><td>{{r.total}}</td></tr>{% endfor %}</table>{% if not rows %}<p>No schedule found.</p>{% endif %}</div>{% endblock %}

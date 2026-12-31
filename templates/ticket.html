@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+{% set info={'PENDING':('⏳ PAYMENT PENDING','Your ticket is NOT confirmed. Seats are only held until you pay.'),'CONFIRMED':('✅ CONFIRMED','Payment received. Your ticket is booked.'),
+'PAYMENT_FAILED':('❌ PAYMENT FAILED','Not booked. Your seats were released. You can retry below.'),'EXPIRED':('⌛ EXPIRED','Not paid in time. Your seats were released.'),'CANCELLED':('🚫 CANCELLED','This ticket is not valid for travel. Demo refund recorded.')} %}
+<div class="status {{b.status}}" role="status"><h2>{{info[b.status][0]}}</h2><p>{{info[b.status][1]}}</p>
+{% if b.status=='PENDING' %}<p>Time left to pay: <b id="timer" data-left="{{b.seconds_left}}"></b></p>{% endif %}</div>
+<div class="card"><h3>PNR {{b.pnr}}</h3><p><b>{{b.train_number}} {{b.train_name}}</b><br>{{b.from_city}} → {{b.to_city}}<br>Departs {{b.departure_time}}<br>Arrives {{b.arrival_time}}</p>
+<table><tr><th>Seat</th><th>Passenger</th><th>Age</th><th>Gender</th></tr>{% for p in b.passengers %}<tr><td>{{p.seat_number}}</td><td>{{p.full_name}}</td><td>{{p.age}}</td><td>{{p.gender}}</td></tr>{% endfor %}</table><h3>Amount: ₹{{b.amount}}</h3><p>Payment: <b>{{b.payment}}</b> · Booking: <b>{{b.status}}</b></p></div>
+{% if b.status=='PENDING' and pay %}<form method="post" class="card once"><h3>DEMO payment (no real money)</h3><input type="hidden" name="csrf" value="{{session.csrf}}">
+<select name="method"><option value="DEMO-UPI">Demo UPI</option><option value="DEMO-CARD">Demo card (no card details needed)</option></select>
+<button name="result" value="SUCCESS">Pay ₹{{b.amount}} (simulate success)</button><button name="result" value="FAILED" class="danger">Simulate payment failure</button></form>
+{% elif b.status=='PENDING' %}<a class="btn" href="/payment/{{b.pnr}}">Complete payment</a>{% endif %}
+{% if b.status=='PAYMENT_FAILED' %}<form method="post" action="/retry/{{b.pnr}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Retry payment</button></form>{% endif %}
+{% if b.status=='CONFIRMED' %}<button onclick="print()">Print / save ticket</button><form method="post" action="/cancel/{{b.pnr}}" onsubmit="return confirm('Cancel this ticket?')"><input type="hidden" name="csrf" value="{{session.csrf}}"><button class="danger">Cancel booking</button></form>{% endif %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<form method="post" class="card narrow"><h2>{{'Register' if register else 'Login'}}</h2>
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input name="username" placeholder="Username" required>
+{% if register %}<input name="email" type="email" placeholder="Email" required><small>Password: 8+ characters with a letter and a digit.</small>{% endif %}
+<input name="password" type="password" placeholder="Password" required><button>{{'Create account' if register else 'Log in'}}</button></form>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h2>Review booking</h2><div class="card"><b>{{j.train_number}} {{j.train_name}}</b><br>{{j.from_city}} → {{j.to_city}}<br>{{j.departure_time}}
+<table><tr><th>Seat</th><th>Name</th><th>Age</th><th>Gender</th></tr>{% for p in people %}<tr><td>{{p.seat_number}}</td><td>{{p.full_name}}</td><td>{{p.age}}</td><td>{{p.gender}}</td></tr>{% endfor %}</table></div>
+<form method="post" class="once">{% for k, v in form.items(multi=True) %}<input type="hidden" name="{{k}}" value="{{v}}">{% endfor %}<input type="hidden" name="step" value="confirm"><button>Hold seats &amp; go to payment</button> <button type="button" onclick="history.back()">Edit</button></form>{% endblock %}
